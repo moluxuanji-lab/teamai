@@ -1,5 +1,5 @@
 username: moluxuanji
-updatedAt: 2026-11-30T10:36:43.073Z
+updatedAt: 2026-12-01T08:11:22.863Z
 skills:
   teamai:
     count: 4
@@ -8,11 +8,11 @@ skills:
     count: 1
     lastUsed: 2026-11-29T06:40:30.425Z
 interventions:
-  sessions: 4
+  sessions: 5
   interrupt: 0
   toolReject: 0
   correction: 0
-prompts: 17
+prompts: 18
 tokens:
   input: 0
   output: 0
@@ -20,11 +20,11 @@ tokens:
   cacheCreation: 0
 attended:
   interventions:
-    sessions: 4
+    sessions: 5
     interrupt: 0
     toolReject: 0
     correction: 0
-  prompts: 17
+  prompts: 18
   tokens:
     input: 0
     output: 0
@@ -41,10 +41,20 @@ attended:
       costMicros: 0
       cacheReadTokens: 0
       cacheEligibleInputTokens: 0
+    2026-11-30:
+      sessionsEnded: 1
+      sessionsSucceeded: 1
+      promptTurns: 1
+      durationMs: 37692
+      sessionsCorrected: 0
+      pricedRequests: 0
+      costMicros: 0
+      cacheReadTokens: 0
+      cacheEligibleInputTokens: 0
 outcomes:
   attended:
     none:
-      sessions: 3
+      sessions: 4
       tokens:
         input: 0
         output: 0
@@ -55,6 +65,16 @@ daily:
     sessionsSucceeded: 1
     promptTurns: 1
     durationMs: 68777
+    sessionsCorrected: 0
+    pricedRequests: 0
+    costMicros: 0
+    cacheReadTokens: 0
+    cacheEligibleInputTokens: 0
+  2026-11-30:
+    sessionsEnded: 1
+    sessionsSucceeded: 1
+    promptTurns: 1
+    durationMs: 37692
     sessionsCorrected: 0
     pricedRequests: 0
     costMicros: 0
