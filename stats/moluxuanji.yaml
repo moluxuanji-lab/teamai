@@ -1,5 +1,5 @@
 username: moluxuanji
-updatedAt: 2026-12-01T22:33:58.265Z
+updatedAt: 2026-12-01T23:07:50.988Z
 skills:
   teamai:
     count: 4
@@ -12,11 +12,11 @@ interventions:
   interrupt: 0
   toolReject: 0
   correction: 0
-prompts: 98
+prompts: 104
 tokens:
-  input: 2287588
-  output: 238555
-  cacheRead: 43628160
+  input: 2440558
+  output: 272970
+  cacheRead: 50243520
   cacheCreation: 0
 attended:
   interventions:
@@ -24,11 +24,11 @@ attended:
     interrupt: 0
     toolReject: 0
     correction: 0
-  prompts: 98
+  prompts: 104
   tokens:
-    input: 2287588
-    output: 238555
-    cacheRead: 43628160
+    input: 2440558
+    output: 272970
+    cacheRead: 50243520
     cacheCreation: 0
   daily:
     2026-11-29:
@@ -52,23 +52,23 @@ attended:
       cacheReadTokens: 0
       cacheEligibleInputTokens: 0
     2026-12-01:
-      sessionsEnded: 12
-      sessionsSucceeded: 12
-      promptTurns: 68
-      durationMs: 13578178
+      sessionsEnded: 13
+      sessionsSucceeded: 13
+      promptTurns: 75
+      durationMs: 15351566
       sessionsCorrected: 0
-      pricedRequests: 101
-      costMicros: 131135
-      cacheReadTokens: 43628160
-      cacheEligibleInputTokens: 45915748
+      pricedRequests: 189
+      costMicros: 530089
+      cacheReadTokens: 50243520
+      cacheEligibleInputTokens: 52684078
       priceVersion: litellm-2026-10-31-b264711
 outcomes:
   attended:
     none:
-      sessions: 14
+      sessions: 20
       tokens:
-        input: 33238
-        output: 5795
+        input: 203280
+        output: 60460
       interventions: 0
 daily:
   2026-11-29:
@@ -92,13 +92,13 @@ daily:
     cacheReadTokens: 0
     cacheEligibleInputTokens: 0
   2026-12-01:
-    sessionsEnded: 12
-    sessionsSucceeded: 12
-    promptTurns: 68
-    durationMs: 13578178
+    sessionsEnded: 13
+    sessionsSucceeded: 13
+    promptTurns: 75
+    durationMs: 15351566
     sessionsCorrected: 0
-    pricedRequests: 101
-    costMicros: 131135
-    cacheReadTokens: 43628160
-    cacheEligibleInputTokens: 45915748
+    pricedRequests: 189
+    costMicros: 530089
+    cacheReadTokens: 50243520
+    cacheEligibleInputTokens: 52684078
     priceVersion: litellm-2026-10-31-b264711
