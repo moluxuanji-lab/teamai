@@ -1,5 +1,5 @@
 username: moluxuanji
-updatedAt: 2026-12-02T11:05:13.423Z
+updatedAt: 2026-12-02T15:36:22.596Z
 skills:
   teamai:
     count: 6
@@ -66,7 +66,7 @@ attended:
       sessionsEnded: 8
       sessionsSucceeded: 7
       promptTurns: 21
-      durationMs: 4426911
+      durationMs: 4436569
       sessionsCorrected: 0
       pricedRequests: 15
       costMicros: 110126
@@ -76,10 +76,10 @@ attended:
 outcomes:
   attended:
     none:
-      sessions: 43
+      sessions: 50
       tokens:
-        input: 2883296
-        output: 282212
+        input: 2919522
+        output: 284798
       interventions: 5
 daily:
   2026-11-29:
@@ -117,7 +117,7 @@ daily:
     sessionsEnded: 8
     sessionsSucceeded: 7
     promptTurns: 21
-    durationMs: 4426911
+    durationMs: 4436569
     sessionsCorrected: 0
     pricedRequests: 15
     costMicros: 110126
