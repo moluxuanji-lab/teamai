@@ -1,0 +1,191 @@
+{
+  "project": "",
+  "build_id": "",
+  "qt_version": "",
+  "environment": "",
+  "scope": "",
+  "matrix_summary": "",
+  "checks": [
+    {
+      "id": "D01",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D02",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D03",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D04",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D05",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D06",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D07",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D08",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D09",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D10",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D11",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D12",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D13",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D14",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D15",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D16",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D17",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D18",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D19",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": [],
+      "touch_evidence": {
+        "input": "",
+        "device_model": "",
+        "windows_build": "",
+        "display_setup": ""
+      }
+    },
+    {
+      "id": "Q01",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "Q02",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "Q03",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "Q04",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "Q05",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "Q06",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "Q07",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "Q08",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "Q09",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "Q10",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    }
+  ],
+  "open_issues": []
+}
