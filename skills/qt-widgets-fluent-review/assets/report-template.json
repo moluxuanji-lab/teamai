@@ -1,10 +1,17 @@
 {
+  "schema_version": 2,
+  "skill_version": "0.2.0",
   "project": "",
   "build_id": "",
   "qt_version": "",
   "environment": "",
   "scope": "",
   "matrix_summary": "",
+  "reviewer": "",
+  "build_exit_code": null,
+  "build_log": "",
+  "matrix_results": "",
+  "evidence_reviewed": false,
   "checks": [
     {
       "id": "D01",
@@ -127,6 +134,18 @@
       }
     },
     {
+      "id": "D20",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
+      "id": "D21",
+      "status": "NOT_RUN",
+      "reason": "",
+      "evidence": []
+    },
+    {
       "id": "W01",
       "status": "NOT_RUN",
       "reason": "",
@@ -187,5 +206,6 @@
       "evidence": []
     }
   ],
+  "additional_checks": [],
   "open_issues": []
 }

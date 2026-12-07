@@ -1,52 +1,166 @@
 #!/usr/bin/env python3
-"""Report consistency gate only; does not run Qt or judge images."""
-import argparse, json, sys
-from pathlib import Path
+"""Validate report structure and evidence files for a Fluent review."""
 
-EXPECTED = {'D19', 'W04', 'D11', 'D15', 'W02', 'D18', 'W03', 'D01', 'W01', 'D02', 'D07', 'D17', 'D14', 'W07', 'W05', 'D05', 'W08', 'D08', 'D13', 'D06', 'D12', 'W10', 'D16', 'D04', 'W09', 'D03', 'D09', 'W06', 'D10'}
+import argparse
+import json
+from pathlib import Path, PureWindowsPath
+import re
+from urllib.parse import urlsplit
 
-def validate(path):
-    errors=[]
-    report=json.loads(path.read_text(encoding='utf-8'))
-    if not isinstance(report,dict): return ['report must be an object']
-    for field in ('project','build_id','qt_version','environment','scope','matrix_summary'):
-        if not isinstance(report.get(field),str) or not report[field].strip(): errors.append('missing '+field)
-    checks=report.get('checks',[])
-    if not isinstance(checks,list): return errors+['checks must be a list']
-    seen=set()
-    for item in checks:
-        if not isinstance(item,dict): errors.append('invalid check'); continue
-        id=item.get('id'); status=item.get('status')
-        if not isinstance(id,str) or id not in EXPECTED or id in seen: errors.append('unexpected/duplicate ID: '+str(id)); continue
-        seen.add(id)
-        if status=='NOT_APPLICABLE':
-            if not isinstance(item.get('reason'),str) or not item['reason'].strip(): errors.append(id+': missing N/A reason')
-        elif status=='PASS':
-            if id=='D19':
-                touch=item.get('touch_evidence')
-                if not isinstance(touch,dict) or touch.get('input')!='physical_touch':
-                    errors.append(id+': physical touch evidence required')
-                elif any(not isinstance(touch.get(k),str) or not touch[k].strip()
-                         for k in ('device_model','windows_build','display_setup')):
-                    errors.append(id+': missing touch device or display metadata')
-            evidence=item.get('evidence')
-            if not isinstance(evidence,list) or not evidence: errors.append(id+': no evidence'); continue
-            for rel in evidence:
-                if not isinstance(rel,str) or not rel or Path(rel).is_absolute(): errors.append(id+': invalid evidence path'); continue
-                p=(path.parent/rel).resolve()
-                if not p.is_relative_to(path.parent.resolve()) or not p.is_file() or p.stat().st_size==0: errors.append(id+': evidence missing/empty/outside report: '+rel)
-        else: errors.append(id+': gate blocked ('+str(status)+')')
-    errors.extend('missing check '+i for i in sorted(EXPECTED-seen))
-    if not any(isinstance(i,dict) and i.get('status')=='PASS' for i in checks): errors.append('no passing checks')
-    issues=report.get('open_issues')
-    if not isinstance(issues,list) or issues: errors.append('open_issues must be an empty list for pass')
+SCHEMA_VERSION = 2
+SKILL_VERSION = "0.2.0"
+STACK_PREFIX = "W"
+
+STACK_IDS = {f"{STACK_PREFIX}{number:02}" for number in range(1, 11)}
+LEGACY_IDS = STACK_IDS | {f"D{number:02}" for number in range(1, 20)}
+REQUIRED_PASS = {f"{STACK_PREFIX}01", "D20", "D21"}
+CURRENT_IDS = LEGACY_IDS | REQUIRED_PASS
+REPORT_FIELDS = ("project", "build_id", "qt_version", "environment", "scope", "matrix_summary")
+TOUCH_FIELDS = ("device_model", "windows_build", "display_setup")
+INCOMPLETE = ("FAIL", "BLOCKED", "NOT_RUN")
+
+
+def has_text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def evidence_errors(root, value, label):
+    if not has_text(value) or Path(value).is_absolute() or PureWindowsPath(value).anchor:
+        return [f"{label}: evidence path must be relative to the report"]
+    try:
+        target = (root / value).resolve()
+        if target.is_relative_to(root) and target.is_file() and target.stat().st_size > 0:
+            return []
+    except (OSError, RuntimeError, ValueError):
+        pass
+    return [f"{label}: evidence missing/empty/outside report: {value}"]
+
+
+def validate_check(item, root, required_pass):
+    check_id = item["id"]
+    status = item.get("status")
+    if status == "NOT_APPLICABLE":
+        if check_id in required_pass:
+            return [f"{check_id}: required check must pass"]
+        if not has_text(item.get("reason")):
+            return [f"{check_id}: missing N/A reason"]
+        return []
+    if status in INCOMPLETE:
+        return [f"{check_id}: gate blocked ({status})"]
+    if status != "PASS":
+        return [f"{check_id}: invalid status ({status})"]
+
+    errors = []
+    evidence = item.get("evidence")
+    if not isinstance(evidence, list) or not evidence:
+        errors.append(f"{check_id}: no evidence")
+    else:
+        for value in evidence:
+            errors.extend(evidence_errors(root, value, check_id))
+
+    if check_id == "D19":
+        touch = item.get("touch_evidence")
+        if not isinstance(touch, dict) or touch.get("input") != "physical_touch":
+            errors.append("D19: physical touch evidence required")
+        elif not all(has_text(touch.get(field)) for field in TOUCH_FIELDS):
+            errors.append("D19: missing touch device or display metadata")
     return errors
 
+
+def validate_checks(items, root, expected, required_pass=frozenset()):
+    extra = expected is None
+    if not isinstance(items, list):
+        return ["additional_checks must be a list" if extra else "checks must be a list"]
+
+    errors = []
+    seen = set()
+    for item in items:
+        check_id = item.get("id") if isinstance(item, dict) else None
+        valid_id = isinstance(check_id, str) and (
+            re.fullmatch(r"EXT-[A-Z0-9]+(?:-[A-Z0-9]+)*", check_id) if extra else check_id in expected
+        )
+        if not valid_id or check_id in seen:
+            errors.append(f"unexpected/duplicate ID: {check_id}")
+            continue
+        seen.add(check_id)
+        if extra:
+            if not has_text(item.get("title")):
+                errors.append(f"{check_id}: missing title")
+            source = item.get("source")
+            url = urlsplit(source) if has_text(source) else None
+            if not url or url.scheme != "https" or not url.hostname or url.username is not None:
+                errors.append(f"{check_id}: source must be an HTTPS URL")
+        errors.extend(validate_check(item, root, required_pass))
+
+    if not extra:
+        errors.extend(f"missing check {check_id}" for check_id in sorted(expected - seen))
+        if not any(isinstance(item, dict) and item.get("status") == "PASS" for item in items):
+            errors.append("no passing checks")
+    return errors
+
+
+def validate(path, legacy=False):
+    report = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    if not isinstance(report, dict):
+        return ["report must be an object"]
+    if legacy and "schema_version" in report:
+        return ["--legacy requires an unversioned report"]
+    if not legacy and (
+        type(report.get("schema_version")) is not int or report["schema_version"] != SCHEMA_VERSION
+    ):
+        return [f"schema_version must be {SCHEMA_VERSION}; use --legacy for an unversioned report"]
+
+    root = path.parent.resolve()
+    fields = REPORT_FIELDS if legacy else REPORT_FIELDS + ("reviewer",)
+    errors = [f"missing {field}" for field in fields if not has_text(report.get(field))]
+    if legacy:
+        errors.extend(validate_checks(report.get("checks"), root, LEGACY_IDS))
+    else:
+        if report.get("skill_version") != SKILL_VERSION:
+            errors.append(f"skill_version must be {SKILL_VERSION}")
+        if type(report.get("build_exit_code")) is not int or report["build_exit_code"] != 0:
+            errors.append("build_exit_code must be 0")
+        if report.get("evidence_reviewed") is not True:
+            errors.append("evidence_reviewed must be true")
+        for field in ("build_log", "matrix_results"):
+            errors.extend(evidence_errors(root, report.get(field), field))
+        errors.extend(validate_checks(report.get("checks"), root, CURRENT_IDS, REQUIRED_PASS))
+        errors.extend(validate_checks(report.get("additional_checks"), root, expected=None))
+
+    if report.get("open_issues") != []:
+        errors.append("open_issues must be an empty list for pass")
+    return errors
+
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('report',type=Path); args=p.parse_args()
-    try: errors=validate(args.report)
-    except (OSError, ValueError, TypeError) as e: errors=[str(e)]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("report", type=Path)
+    parser.add_argument("--legacy", action="store_true", help="check an unversioned 0.1.x report")
+    args = parser.parse_args()
+    try:
+        errors = validate(args.report, legacy=args.legacy)
+    except (OSError, ValueError) as error:
+        errors = [str(error)]
+
     if errors:
-        print('BLOCKED'); print('\n'.join(errors)); return 1
-    print('REPORT STRUCTURE PASS — evidence content and actual UI must still be reviewed.'); return 0
-if __name__=='__main__': sys.exit(main())
+        print("BLOCKED")
+        print("\n".join(errors))
+        return 1
+    if args.legacy:
+        print("LEGACY FORMAT VALID — applies to the 0.1.x report format.")
+    else:
+        print("REPORT STRUCTURE PASS — a reviewer still needs to assess the UI and evidence.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
