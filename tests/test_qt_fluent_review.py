@@ -199,13 +199,30 @@ class ReportCases:
     def test_touch_requires_real_input_and_device_metadata(self):
         touch = self.check("D19")["touch_evidence"]
         touch["input"] = "synthesized_touch"
-        self.validate_report(1, "physical touch evidence required")
+        self.validate_report(1, "physical or Windows system-level touch evidence required")
         touch["input"] = "physical_touch"
         for field in ("device_model", "windows_build", "display_setup"):
             with self.subTest(field=field):
                 value = touch.pop(field)
                 self.validate_report(1, "missing touch device or display metadata")
                 touch[field] = value
+
+    def test_accepts_windows_system_simulation_with_keyboard_evidence(self):
+        touch = self.check("D19")["touch_evidence"]
+        touch.update(input="windows_system_simulation",
+                     simulation_method="Windows platform injection fixture",
+                     keyboard_evidence=self.artifact)
+        self.validate_report(0, "REPORT STRUCTURE PASS")
+
+    def test_windows_simulation_cannot_skip_method_or_system_keyboard(self):
+        touch = self.check("D19")["touch_evidence"]
+        touch["input"] = "windows_system_simulation"
+        self.validate_report(1, "missing Windows simulation method")
+        touch["simulation_method"] = "Windows platform injection fixture"
+        for evidence in ("", "../outside.log", "missing.log", "C:/keyboard.log"):
+            with self.subTest(evidence=evidence):
+                touch["keyboard_evidence"] = evidence
+                self.validate_report(1, "Windows touch keyboard evidence")
 
     def test_evidence_requires_nonempty_contained_relative_file(self):
         outside = self.root.parent / "outside.log"
@@ -243,7 +260,7 @@ class ReportCases:
     def test_current_report_metadata_and_artifacts_are_required(self):
         cases = (
             ("schema_version", 2.0, "schema_version must be 2"),
-            ("skill_version", "0.1.1", "skill_version must be 0.2.0"),
+            ("skill_version", "0.1.1", "skill_version must be 0.2.1"),
             ("reviewer", "", "missing reviewer"),
             ("build_exit_code", 1, "build_exit_code must be 0"),
             ("build_exit_code", False, "build_exit_code must be 0"),
@@ -295,7 +312,7 @@ class ReportCases:
         self.validate_report(1, "schema_version must be 2")
         self.validate_report(0, "LEGACY FORMAT VALID", "--legacy")
         self.check("D19")["touch_evidence"]["input"] = "mouse"
-        self.validate_report(1, "physical touch evidence required", "--legacy")
+        self.validate_report(1, "physical or Windows system-level touch evidence required", "--legacy")
 
 
 class QmlReportTests(ReportCases, unittest.TestCase):

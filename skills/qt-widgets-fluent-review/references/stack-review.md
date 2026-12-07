@@ -18,5 +18,5 @@
 ## 执行建议
 
 - 沿用实际 CMake preset、构建目录或工程的 qmake 入口。用项目已有 Qt Test 和测试注册运行，适用时使用 `ctest --test-dir <build-dir> --output-on-failure`，多配置构建追加 `-C <config>`。记录实际收集到的测试数，零用例表示覆盖缺口。
-- 用 QTest 键鼠输入、QSignalSpy 和 QTRY_* 断言最终状态、命令次数及异步恢复。按 Qt 版本选用 QAbstractItemModelTester 与 QTest::touchEvent，分别捕捉模型一致性与触摸逻辑回归。系统软键盘与触摸体验按 D19 在真机验证。
+- 用 QTest 键鼠输入、QSignalSpy 和 QTRY_* 断言最终状态、命令次数及异步恢复。按 Qt 版本选用 QAbstractItemModelTester 与 QTest::touchEvent，分别捕捉模型一致性与触摸逻辑回归。系统软键盘与触摸体验按 D19 在真机或 Windows 系统级模拟中实测。
 - 用项目已有 profiler 或 QElapsedTimer 测量事件循环延迟、布局与绘制成本，包含大表格更新和持续数据输入。目标发布配置复测，记录样式、Qt kit、数据量和负载。离屏测试与 Windows 桌面交互分别记录。
