@@ -18,5 +18,5 @@
 ## 执行建议
 
 - 使用项目已有 CMake preset 或构建命令。用目标 kit 的 `qmllint` 或项目已注册的 lint 目标，配置正确的 QML import 路径。执行项目注册的 Qt Quick Test，适用时用 `ctest --test-dir <build-dir> --output-on-failure`，多配置构建追加 `-C <config>`。记录实际收集到的测试数，零用例表示覆盖缺口。
-- 用 TestCase 的 verify、compare、tryCompare 等断言用户可见状态、焦点及业务结果。用目标 Qt 版本的 TestCase.touchEvent 补测手势和取消，实际软键盘、DPI 与触摸体验按 D19 在真机验证。离屏测试和真实图形会话分别记录。
+- 用 TestCase 的 verify、compare、tryCompare 等断言用户可见状态、焦点及业务结果。用目标 Qt 版本的 TestCase.touchEvent 补测手势和取消，实际系统 DPI 在目标 Windows 环境实测；软键盘与触摸体验按 D19 在真机或 Windows 系统级模拟中实测。离屏测试和真实图形会话分别记录。
 - 用 QML Profiler 定位创建、绑定、JavaScript、动画或场景图热点。用目标发布配置复测，记录 profiler 是否开启、渲染后端和 Qt kit，保持基准及候选构建条件一致。

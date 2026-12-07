@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "skill_version": "0.2.0",
+  "skill_version": "0.2.1",
   "project": "",
   "build_id": "",
   "qt_version": "",
@@ -130,7 +130,9 @@
         "input": "",
         "device_model": "",
         "windows_build": "",
-        "display_setup": ""
+        "display_setup": "",
+        "simulation_method": "",
+        "keyboard_evidence": ""
       }
     },
     {

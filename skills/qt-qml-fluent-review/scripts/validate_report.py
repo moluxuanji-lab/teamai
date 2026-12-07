@@ -8,7 +8,7 @@ import re
 from urllib.parse import urlsplit
 
 SCHEMA_VERSION = 2
-SKILL_VERSION = "0.2.0"
+SKILL_VERSION = "0.2.1"
 STACK_PREFIX = "Q"
 
 STACK_IDS = {f"{STACK_PREFIX}{number:02}" for number in range(1, 11)}
@@ -69,10 +69,17 @@ def validate_check(item, root, required_pass):
 
     if check_id == "D19":
         touch = item.get("touch_evidence")
-        if not isinstance(touch, dict) or touch.get("input") != "physical_touch":
-            errors.append("D19: physical touch evidence required")
-        elif not all(has_text(touch.get(field)) for field in TOUCH_FIELDS):
-            errors.append("D19: missing touch device or display metadata")
+        mode = touch.get("input") if isinstance(touch, dict) else None
+        if mode not in ("physical_touch", "windows_system_simulation"):
+            errors.append("D19: physical or Windows system-level touch evidence required")
+        else:
+            if not all(has_text(touch.get(field)) for field in TOUCH_FIELDS):
+                errors.append("D19: missing touch device or display metadata")
+            if mode == "windows_system_simulation":
+                if not has_text(touch.get("simulation_method")):
+                    errors.append("D19: missing Windows simulation method")
+                errors.extend(evidence_errors(root, touch.get("keyboard_evidence"),
+                                              "D19: Windows touch keyboard evidence"))
     return errors
 
 
