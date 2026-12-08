@@ -1,5 +1,5 @@
 username: moluxuanji
-updatedAt: 2026-12-08T07:50:10.237Z
+updatedAt: 2026-12-08T10:53:11.709Z
 skills:
   teamai:
     count: 6
@@ -7,12 +7,15 @@ skills:
   rtthread-review:
     count: 3
     lastUsed: 2026-12-02T09:26:44.331Z
+  qt-widgets-fluent-review:
+    count: 1
+    lastUsed: 2026-12-08T07:50:27.439Z
 interventions:
-  sessions: 66
+  sessions: 67
   interrupt: 2
   toolReject: 2
   correction: 1
-prompts: 154
+prompts: 155
 tokens:
   input: 3445766
   output: 574748
@@ -20,11 +23,11 @@ tokens:
   cacheCreation: 0
 attended:
   interventions:
-    sessions: 66
+    sessions: 67
     interrupt: 2
     toolReject: 2
     correction: 1
-  prompts: 154
+  prompts: 155
   tokens:
     input: 3445766
     output: 574748
