@@ -1,5 +1,5 @@
 username: moluxuanji
-updatedAt: 2026-12-14T05:02:51.200Z
+updatedAt: 2026-12-14T05:22:45.623Z
 skills:
   teamai:
     count: 6
@@ -10,28 +10,31 @@ skills:
   qt-widgets-fluent-review:
     count: 1
     lastUsed: 2026-12-08T07:50:27.439Z
+  rtthread-env:
+    count: 1
+    lastUsed: 2026-12-14T05:12:57.251Z
 interventions:
-  sessions: 97
+  sessions: 98
   interrupt: 2
   toolReject: 2
   correction: 2
-prompts: 210
+prompts: 211
 tokens:
-  input: 4207170
-  output: 835006
-  cacheRead: 160255168
+  input: 4228207
+  output: 851701
+  cacheRead: 164596672
   cacheCreation: 0
 attended:
   interventions:
-    sessions: 97
+    sessions: 98
     interrupt: 2
     toolReject: 2
     correction: 2
-  prompts: 210
+  prompts: 211
   tokens:
-    input: 4207170
-    output: 835006
-    cacheRead: 160255168
+    input: 4228207
+    output: 851701
+    cacheRead: 164596672
     cacheCreation: 0
   daily:
     2026-11-29:
@@ -160,12 +163,12 @@ attended:
       sessionsEnded: 1
       sessionsSucceeded: 1
       promptTurns: 0
-      durationMs: 1131662
+      durationMs: 1717849
       sessionsCorrected: 0
       pricedRequests: 0
       costMicros: 0
-      cacheReadTokens: 5256960
-      cacheEligibleInputTokens: 5343115
+      cacheReadTokens: 9598464
+      cacheEligibleInputTokens: 9705656
 outcomes:
   attended:
     none:
@@ -301,9 +304,9 @@ daily:
     sessionsEnded: 1
     sessionsSucceeded: 1
     promptTurns: 0
-    durationMs: 1131662
+    durationMs: 1717849
     sessionsCorrected: 0
     pricedRequests: 0
     costMicros: 0
-    cacheReadTokens: 5256960
-    cacheEligibleInputTokens: 5343115
+    cacheReadTokens: 9598464
+    cacheEligibleInputTokens: 9705656
