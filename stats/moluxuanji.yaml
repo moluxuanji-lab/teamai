@@ -1,5 +1,5 @@
 username: moluxuanji
-updatedAt: 2026-12-16T02:38:47.951Z
+updatedAt: 2026-12-16T02:53:52.968Z
 skills:
   teamai:
     count: 6
@@ -14,11 +14,11 @@ skills:
     count: 2
     lastUsed: 2026-12-15T06:45:51.542Z
 interventions:
-  sessions: 113
+  sessions: 115
   interrupt: 2
   toolReject: 2
   correction: 2
-prompts: 237
+prompts: 240
 tokens:
   input: 5111555
   output: 1008969
@@ -26,11 +26,11 @@ tokens:
   cacheCreation: 0
 attended:
   interventions:
-    sessions: 113
+    sessions: 115
     interrupt: 2
     toolReject: 2
     correction: 2
-  prompts: 237
+  prompts: 240
   tokens:
     input: 5111555
     output: 1008969
